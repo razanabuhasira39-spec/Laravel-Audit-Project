@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "laravel-database-optimization": {
+      "commit": "ae1c999dcd7415d03ca42e49b068c2353ff4dc57",
+      "computedHash": "b8ccdb95dc3b22c566cc13b765d38b40a802bfed605c5fa07c8566ef7c3c9d27",
+      "installMode": "copy",
+      "skillPath": "skills/laravel-database-optimization/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-owasp-security": {
+      "commit": "ae1c999dcd7415d03ca42e49b068c2353ff4dc57",
+      "computedHash": "842a73b7cc5bbfdebb57a4dbd1b03340d5ccfc8b697bf21abbc88ce9c49f40fb",
+      "installMode": "copy",
+      "skillPath": "skills/laravel-owasp-security/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-testing": {
+      "commit": "ae1c999dcd7415d03ca42e49b068c2353ff4dc57",
+      "computedHash": "07fa7ebe4c6a556f6f463c26fabd6d00bdbd26b177435b1e3a439cb519943280",
+      "installMode": "copy",
+      "skillPath": "skills/laravel-testing/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "php-best-practices": {
+      "commit": "ae1c999dcd7415d03ca42e49b068c2353ff4dc57",
+      "computedHash": "a6c717a26cca656030626a0cd3249999653f24c88af0c6e091cbe2c5fcbf6d40",
+      "installMode": "copy",
+      "skillPath": "skills/php-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "technical-debt": {
+      "commit": "ae1c999dcd7415d03ca42e49b068c2353ff4dc57",
+      "computedHash": "36706fa2623bad9dafc04f1b3e3cedb0c64725cb9aec2c8aef2547a6ebff6896",
+      "installMode": "copy",
+      "skillPath": "skills/technical-debt/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
