@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -23,8 +25,8 @@ class PostFactory extends Factory
         $slug = str($title)->slug()->toString();
 
         return [
-            'user_id' => rand(1, 10),
-            'category_id' => rand(1, 5),
+            'user_id' => User::factory(),
+            'category_id' => Category::factory()->for(User::factory()),
             'title' => $title,
             'content' => fake()->paragraph(6),
             'status' => fake()->boolean(),

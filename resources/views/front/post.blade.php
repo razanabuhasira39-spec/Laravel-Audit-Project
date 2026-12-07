@@ -35,7 +35,7 @@
 
                 {{-- Content --}}
                 <div class="prose max-w-none">
-                    {!! $post->content !!}
+                    {{ $post->content }}
                 </div>
 
             </div>

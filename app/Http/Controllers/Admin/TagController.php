@@ -17,7 +17,7 @@ class TagController extends Controller
      */
     public function index()
     {
-        $tags = Tag::with('posts')->paginate(15);
+        $tags = Tag::withCount('posts')->paginate(15);
 
         return view('admin.tag.index', compact('tags'));
     }

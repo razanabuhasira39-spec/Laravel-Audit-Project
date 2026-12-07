@@ -33,7 +33,7 @@
                                     <td class="py-3 px-6">{{ $tag->name }}</td>
                                     <td class="py-3 px-6">
                                         <span class="inline-flex items-center text-xs font-medium px-2 py-1 bg-blue-50 text-blue-700 rounded-full">
-                                            {{ $tag->posts->count() }}
+                                            {{ $tag->posts_count }}
                                         </span>
                                     </td>
                                     <td class="py-3 px-6 text-right space-x-2">

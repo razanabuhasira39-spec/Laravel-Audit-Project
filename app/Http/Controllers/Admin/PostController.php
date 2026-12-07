@@ -31,13 +31,15 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::with([
-            'category:id,name',
-            'user:id,name',
-            'tags' => function ($query) {
-                $query->take(2);
-            },
-        ])->withCount(['comments', 'tags'])->latest()->paginate(15);
+        $posts = Post::query()
+            ->when(! auth()->user()->getRole('Admin'), fn ($query) => $query->where('user_id', auth()->id()))
+            ->with([
+                'category:id,name',
+                'user:id,name',
+                'tags' => function ($query) {
+                    $query->take(2);
+                },
+            ])->withCount(['comments', 'tags'])->latest()->paginate(15);
 
         return view('admin.post.index', compact('posts'));
     }
@@ -171,6 +173,7 @@ class PostController extends Controller
         $searchedText = $request->validated()['search'];
 
         $posts = Post::query()
+            ->when(! auth()->user()->getRole('Admin'), fn ($query) => $query->where('user_id', auth()->id()))
             ->with(['category', 'user', 'tags'])
             ->where(function ($query) use ($searchedText) {
                 $query->where('title', 'LIKE', "%{$searchedText}%")

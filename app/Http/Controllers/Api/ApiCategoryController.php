@@ -20,7 +20,7 @@ class ApiCategoryController extends Controller
 
     public function show($id)
     {
-        $category = Category::with('posts')->whereId($id)->firstOrFail();
+        $category = Category::whereId($id)->firstOrFail();
 
         return $this->retrieveResponse(data: CategoryResource::make($category));
     }

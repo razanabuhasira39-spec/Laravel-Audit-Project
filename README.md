@@ -119,7 +119,7 @@ php artisan schedule:work
 
 ## Testing and code style
 
-The test suite uses an in-memory SQLite database by default.
+The PHPUnit configuration sets `APP_ENV=testing` and uses an in-memory SQLite database (`DB_DATABASE=:memory:`), separate from the local database configured in `.env`. The suite uses PHPUnit 11 on Laravel 12.
 
 ```bash
 php artisan test
@@ -127,6 +127,33 @@ vendor/bin/pint --test
 ```
 
 On Windows, Pint can also be run as `vendor\bin\pint --test`.
+
+For local tests, run `php artisan test`; no database server or production credentials are needed. The test configuration creates its schema in memory for the test run.
+
+You can also invoke PHPUnit directly with `vendor/bin/phpunit` (Windows: `vendor\bin\phpunit`).
+
+## Validation reports and improvements
+
+- [Validation report](docs/VALIDATION_REPORT.md)
+- [Security report](docs/SECURITY_REPORT.md)
+- [Database report](docs/DATABASE_REPORT.md)
+- [Performance report](docs/PERFORMANCE_REPORT.md)
+- [Testing report](docs/TESTING_REPORT.md)
+- [Code review report](docs/CODE_REVIEW_REPORT.md)
+- [Implemented improvements and before/after evidence](docs/IMPROVEMENTS.md)
+
+The verified fixes address writer post visibility, escaped post content, tag count loading, an unused category API eager load, and Post factory relationships.
+
+## Skill sources
+
+Implementation guidance for the verified fixes came from the installed project skills:
+
+- [Laravel OWASP security](.agents/skills/laravel-owasp-security/SKILL.md)
+- [Laravel database optimization](.agents/skills/laravel-database-optimization/SKILL.md)
+- [Laravel testing](.agents/skills/laravel-testing/SKILL.md)
+- [PHP best practices](.agents/skills/php-best-practices/SKILL.md)
+
+The installed testing skill targets Laravel 13 and PHPUnit 12/13; this project uses Laravel 12 and PHPUnit 11, so project-supported APIs were used. See [the improvements evidence](docs/IMPROVEMENTS.md) for exact scope and test results.
 
 ## API
 
